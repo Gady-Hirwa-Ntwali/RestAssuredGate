@@ -43,8 +43,6 @@ public class UserCRUDTest extends BaseTest {
         assertThat(response.getFirstName(), equalTo(user.getFirstName()));
         assertThat(response.getLastName(), equalTo(user.getLastName()));
         assertThat(response.getEmail(), equalTo(user.getEmail()));
-
-
     }
 
     @Test

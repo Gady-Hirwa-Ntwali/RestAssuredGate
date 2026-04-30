@@ -3,10 +3,13 @@ package com.usermanagement.application.api;
 import com.usermanagement.base.BaseTest;
 import com.usermanagement.pojo.SimpleUser;
 import com.usermanagement.routes.Routes;
+import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import jdk.dynalink.beans.StaticClass;
 
 import static io.restassured.RestAssured.given;
+import static io.restassured.config.EncoderConfig.encoderConfig;
+import static org.hamcrest.Matchers.equalTo;
 
 
 public class Methods extends BaseTest {
@@ -64,5 +67,17 @@ public class Methods extends BaseTest {
                 .then()
                 .spec(responseSpec)
                 .extract().response();
+    }
+
+    public static Response PostEncondedBody(String endpoint, String username, String email, String role){
+        return given()
+                .spec(echoRequestSpec)
+                .config(RestAssured.config().encoderConfig(encoderConfig().defaultContentCharset("UTF-8")))
+                .formParam("username", username)
+                .formParam("email",    email)
+                .formParam("role",     role)
+                .when()
+                .post(endpoint)
+                .then().extract().response();
     }
 }

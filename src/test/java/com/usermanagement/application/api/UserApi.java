@@ -2,7 +2,11 @@ package com.usermanagement.application.api;
 
 import com.usermanagement.pojo.SimpleUser;
 import com.usermanagement.routes.Routes;
+import io.restassured.RestAssured;
 import io.restassured.response.Response;
+import static io.restassured.RestAssured.given;
+import static io.restassured.config.EncoderConfig.encoderConfig;
+import static org.hamcrest.Matchers.equalTo;
 
 public class UserApi {
 
@@ -26,5 +30,7 @@ public class UserApi {
         return Methods.delete(Routes.DELETE_USER, id);
     }
 
-
+    public static Response PostEncondedBody(String username, String email, String role){
+        return Methods.PostEncondedBody(Routes.FORM_ENCODED, username, email, role);
+    }
 }

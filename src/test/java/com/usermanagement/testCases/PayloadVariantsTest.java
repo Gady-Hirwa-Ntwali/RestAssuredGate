@@ -1,5 +1,6 @@
 package com.usermanagement.testCases;
 
+import com.usermanagement.application.api.UserApi;
 import com.usermanagement.base.BaseTest;
 import com.usermanagement.pojo.SimpleUser;
 import com.usermanagement.routes.Routes;
@@ -10,12 +11,11 @@ import org.testng.annotations.Test;
 import java.util.HashMap;
 
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 
 public class PayloadVariantsTest extends BaseTest {
-
-    // Approach 1: HashMap
-    @Test(priority = 1)
+    @Test
     public void testCreateUserWithHashMap() {
         HashMap<String, Object> body = new HashMap<>();
         body.put("firstName", "aik");
@@ -23,49 +23,37 @@ public class PayloadVariantsTest extends BaseTest {
         body.put("email",     "aik@jess.com");
         body.put("age",       25);
 
-//        given()
-//                .spec(requestSpec)
-//                .body(body)
-//        .when()
-//                .post(Routes.CREATE_USER)
-//        .then()
-//                .statusCode(201)
-//                .body("firstName", equalTo("Alice"))
-
+        Response response = UserApi.createUser(body);
+        assertThat(response.path("firstName"), equalTo("aik"));
+        assertThat(response.path("lastName"), equalTo("jess"));
+        assertThat(response.path("email"), equalTo("aik@jess.com"));
+        assertThat(response.path("age"), equalTo(25));
     }
 
-    // Approach 2: Raw JSON String
-    @Test(priority = 2)
+    @Test
     public void testCreateUserWithRawJson() {
         String rawJson = "{"
-                + "\"firstName\": \"Bob\","
-                + "\"lastName\": \"Jones\","
-                + "\"email\": \"bob@test.com\","
+                + "\"firstName\": \"kendrick\","
+                + "\"lastName\": \"lamar\","
+                + "\"email\": \"keny@lamar.com\","
                 + "\"age\": 28"
                 + "}";
+        Response response = UserApi.createUser(rawJson);
+        assertThat(response.path("firstName"), equalTo("kendrick"));
+        assertThat(response.path("lastName"), equalTo("lamar"));
+        assertThat(response.path("email"), equalTo("keny@lamar.com"));
+        assertThat(response.path("age"), equalTo(28));
 
-        given()
-                .spec(requestSpec)
-                .body(rawJson)
-        .when()
-                .post(Routes.CREATE_USER)
-        .then()
-                .statusCode(201)
-                .body("firstName", equalTo("Bob"));
     }
 
-    // Approach 3: POJO
-    @Test(priority = 3)
+    @Test
     public void testCreateUserWithPOJO() {
-        SimpleUser user = new SimpleUser ("Carol", "White", "carol@test.com", 32);
+        SimpleUser user = new SimpleUser("John", "Tester", "john@test.com", 30);
 
-        given()
-                .spec(requestSpec)
-                .body(user)
-        .when()
-                .post(Routes.CREATE_USER)
-        .then()
-                .statusCode(201)
-                .body("firstName", equalTo("Carol"));
+        SimpleUser response = UserApi.createUser(user).as(SimpleUser.class);
+        assertThat(response.getAge(), equalTo(user.getAge()));
+        assertThat(response.getFirstName(), equalTo(user.getFirstName()));
+        assertThat(response.getLastName(), equalTo(user.getLastName()));
+        assertThat(response.getEmail(), equalTo(user.getEmail()));
     }
 }
