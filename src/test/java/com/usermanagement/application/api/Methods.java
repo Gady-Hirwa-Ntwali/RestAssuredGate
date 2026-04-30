@@ -32,7 +32,7 @@ public class Methods extends BaseTest {
     }
 
 
-    public static Response post(SimpleUser user, String path){
+    public static Response post(Object user, String path){
         return  given()
                 .spec(requestSpec)
                 .body(user)

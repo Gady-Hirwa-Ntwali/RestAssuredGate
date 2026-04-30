@@ -3,6 +3,8 @@ package com.usermanagement.testCases;
 import com.usermanagement.base.BaseTest;
 import com.usermanagement.pojo.SimpleUser;
 import com.usermanagement.routes.Routes;
+import io.restassured.response.Response;
+import org.apache.http.client.protocol.ResponseContentEncoding;
 import org.testng.annotations.Test;
 
 import java.util.HashMap;
@@ -28,7 +30,7 @@ public class PayloadVariantsTest extends BaseTest {
 //                .post(Routes.CREATE_USER)
 //        .then()
 //                .statusCode(201)
-//                .body("firstName", equalTo("Alice"));
+//                .body("firstName", equalTo("Alice"))
 
     }
 

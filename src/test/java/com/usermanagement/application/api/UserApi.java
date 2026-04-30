@@ -14,7 +14,7 @@ public class UserApi {
         return Methods.getById(id, Routes.GET_USER_BY_ID);
     }
 
-    public static Response createUser(SimpleUser user){
+    public static Response createUser(Object user){
         return Methods.post(user, Routes.CREATE_USER);
     }
 
