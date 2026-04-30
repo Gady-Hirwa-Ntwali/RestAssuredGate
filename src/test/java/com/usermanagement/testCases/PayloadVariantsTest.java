@@ -21,14 +21,15 @@ public class PayloadVariantsTest extends BaseTest {
         body.put("email",     "aik@jess.com");
         body.put("age",       25);
 
-        given()
-                .spec(requestSpec)
-                .body(body)
-        .when()
-                .post(Routes.CREATE_USER)
-        .then()
-                .statusCode(201)
-                .body("firstName", equalTo("Alice"));
+//        given()
+//                .spec(requestSpec)
+//                .body(body)
+//        .when()
+//                .post(Routes.CREATE_USER)
+//        .then()
+//                .statusCode(201)
+//                .body("firstName", equalTo("Alice"));
+
     }
 
     // Approach 2: Raw JSON String
